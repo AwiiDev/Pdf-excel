@@ -26,7 +26,7 @@ from openpyxl.utils import get_column_letter  # noqa: E402
 
 import awiidev_kit as kit  # noqa: E402
 
-SOURCE_URL = "https://github.com/AwiiDev/awiidev-pdf-excel"
+SOURCE_URL = "https://github.com/AwiiDev/Pdf-excel"
 MAX_PAGES = int(os.environ.get("AWIIDEV_MAX_PAGES", "500"))  # garde-fou pour un serveur partagé
 
 AUTO, LINES, SPACES = "Automatique", "Tableaux avec bordures", "Tableaux sans bordures"
