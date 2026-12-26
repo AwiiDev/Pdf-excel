@@ -323,7 +323,7 @@ def run(pdf_file, pages_spec, mode, layout, header, convert):
 # ---------------------------------------------------------------- interface
 
 with gr.Blocks(title="PDF vers Excel — AwiiDev") as demo:
-    gr.HTML(kit.header(), elem_classes="aw-html")
+    gr.HTML(kit.header("PDF vers Excel"), elem_classes="aw-html")
     gr.HTML(
         elem_classes="aw-html",
         value=kit.hero(
@@ -337,15 +337,19 @@ with gr.Blocks(title="PDF vers Excel — AwiiDev") as demo:
     )
 
     with gr.Row(equal_height=False):
-        with gr.Column(scale=2, min_width=300):
+        with gr.Column(scale=2, min_width=300, elem_classes="aw-panel"):
+            gr.HTML(kit.step(1, "Votre PDF", "ملف PDF"), elem_classes="aw-html")
             pdf = gr.File(file_types=[".pdf"], label=i18n("pdf"))
             pages = gr.Textbox(label=i18n("pages"), placeholder="1-3, 5")
+            gr.HTML(kit.step(2, "Réglages", "الإعدادات"), elem_classes="aw-html")
             mode = gr.Radio(MODES, value=AUTO, label=i18n("mode"))
             layout = gr.Radio(LAYOUTS, value=LAYOUTS[0], label=i18n("layout"))
             header = gr.Checkbox(value=True, label=i18n("header"))
             convert = gr.Checkbox(value=True, label=i18n("numbers"))
+            gr.HTML(kit.step(3, "Conversion", "التحويل"), elem_classes="aw-html")
             go = gr.Button(i18n("run"), variant="primary", size="lg")
-        with gr.Column(scale=3):
+        with gr.Column(scale=3, elem_classes="aw-panel"):
+            gr.HTML(kit.step("→", "Résultat", "النتيجة"), elem_classes="aw-html")
             report = gr.Markdown(label=i18n("report"))
             xlsx = gr.File(label=i18n("xlsx"), interactive=False)
             preview = gr.Dataframe(label=i18n("preview"), interactive=False, wrap=True, max_height=420, elem_classes="aw-df")
@@ -368,4 +372,4 @@ with gr.Blocks(title="PDF vers Excel — AwiiDev") as demo:
 
 
 if __name__ == "__main__":
-    kit.launch(demo, i18n=i18n)
+    kit.launch(demo, skin="registre", i18n=i18n)

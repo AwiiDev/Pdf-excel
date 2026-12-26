@@ -1,7 +1,12 @@
-"""Kit commun AwiiDev pour les outils Gradio : thème, en-tête, pied de page, mentions.
+"""Kit commun AwiiDev pour les outils Gradio : thèmes, en-tête, pied de page, mentions.
 
-Chaque outil importe ce module. Pour un déploiement (Hugging Face Spaces),
-copier ce fichier à côté de app.py (voir pack.py).
+Chaque outil a sa propre identité visuelle (« skin ») ; la marque reste commune
+(logo, mentions, pied de page). Pour un déploiement (Hugging Face Spaces),
+copier ce fichier à côté de app.py.
+
+    kit.launch(demo, skin="studio")    # détourage : sombre, violet
+    kit.launch(demo, skin="registre")  # PDF vers Excel : quadrillé, vert
+    kit.launch(demo, skin="lecture")   # chat documents : éditorial, brique
 """
 from __future__ import annotations
 
@@ -10,9 +15,6 @@ import html
 import gradio as gr
 
 VIOLET = "#5E17EB"
-PAPER = "#F3EEE4"
-INK = "#141414"
-NIGHT = "#121110"
 
 SITE = "https://awiidev.site"
 FACEBOOK = "https://facebook.com/awiidev"
@@ -28,22 +30,52 @@ LOGO_SVG = (
     "</g></svg>"
 )
 
-HEAD = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">'
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-    '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800'
-    '&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">'
-)
+# ------------------------------------------------------------------ identités
+
+SKINS = {
+    # Studio photo : fond nuit, surfaces graphite, accent violet de la marque.
+    "studio": dict(
+        fonts="family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans+Arabic:wght@400;600",
+        font="Bricolage Grotesque", font_ar="IBM Plex Sans Arabic",
+        bg="#0F0E0D", surface="#191816", surface2="#22201D", line="#2F2C28",
+        text="#F1ECE3", muted="#A39C90", input="#141311",
+        accent="#8A57F1", accent_ink="#FFFFFF", accent_soft="#2A1A52",
+        primary="#8A57F1", primary_hover="#9C70F4", primary_text="#FFFFFF",
+        radius="14px", button_radius="999px",
+    ),
+    # Registre : papier blanc quadrillé, angles droits, vert tableur.
+    "registre": dict(
+        fonts="family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Sans+Arabic:wght@400;600",
+        font="Archivo", font_ar="IBM Plex Sans Arabic",
+        bg="#F6F6F2", surface="#FFFFFF", surface2="#EEF1EC", line="#D5DAD2",
+        text="#15201A", muted="#5B675F", input="#FFFFFF",
+        accent="#1E6B41", accent_ink="#FFFFFF", accent_soft="#DCEBE1",
+        primary="#1E6B41", primary_hover="#175534", primary_text="#FFFFFF",
+        radius="2px", button_radius="2px",
+    ),
+    # Lecture : papier crème, titres à empattements, accent brique.
+    "lecture": dict(
+        fonts="family=Newsreader:opsz,wght@6..72,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700"
+              "&family=Noto+Naskh+Arabic:wght@400;600",
+        font="Bricolage Grotesque", font_ar="Noto Naskh Arabic", serif="Newsreader",
+        bg="#F2ECE1", surface="#FAF6EF", surface2="#E9E1D3", line="#D8CDBB",
+        text="#211B16", muted="#6B6156", input="#FFFDF9",
+        accent="#9C3B22", accent_ink="#FFFFFF", accent_soft="#F1DDD3",
+        primary="#211B16", primary_hover="#000000", primary_text="#FAF6EF",
+        radius="10px", button_radius="8px",
+    ),
+}
 
 
-def theme() -> gr.themes.Base:
-    violet = gr.themes.Color(
-        c50="#F3EEFE", c100="#E6DCFD", c200="#CDB9FB", c300="#AE8DF7", c400="#8A57F1",
-        c500=VIOLET, c600="#4F12C9", c700="#410FA6", c800="#330C82", c900="#26095F", c950="#1A0642",
-    )
-    font = [gr.themes.GoogleFont("Bricolage Grotesque"), "IBM Plex Sans Arabic", "system-ui", "sans-serif"]
-    return gr.themes.Base(
-        primary_hue=violet,
+def _hue(accent: str) -> gr.themes.Color:
+    return gr.themes.Color(*([accent] * 11))
+
+
+def theme(skin: str = "studio") -> gr.themes.Base:
+    s = SKINS[skin]
+    font = [gr.themes.GoogleFont(s["font"]), s["font_ar"], "system-ui", "sans-serif"]
+    t = gr.themes.Base(
+        primary_hue=_hue(s["accent"]),
         secondary_hue=gr.themes.colors.stone,
         neutral_hue=gr.themes.colors.stone,
         font=font,
@@ -51,107 +83,111 @@ def theme() -> gr.themes.Base:
         radius_size=gr.themes.sizes.radius_md,
         spacing_size=gr.themes.sizes.spacing_lg,
         text_size=gr.themes.sizes.text_md,
-    ).set(
-        body_background_fill=PAPER,
-        body_background_fill_dark=NIGHT,
-        body_text_color=INK,
-        body_text_color_dark=PAPER,
-        background_fill_primary="#FBF8F2",
-        background_fill_primary_dark="#1A1917",
-        background_fill_secondary=PAPER,
-        background_fill_secondary_dark=NIGHT,
-        block_background_fill="#FBF8F2",
-        block_background_fill_dark="#1A1917",
-        block_border_color="#DDD5C6",
-        block_border_color_dark="#2E2C28",
-        block_shadow="none",
+    )
+    v = dict(
+        body_background_fill=s["bg"],
+        body_text_color=s["text"],
+        body_text_color_subdued=s["muted"],
+        background_fill_primary=s["surface"],
+        background_fill_secondary=s["surface2"],
+        border_color_primary=s["line"],
+        block_background_fill=s["surface"],
+        block_border_color=s["line"],
         block_label_background_fill="transparent",
-        block_label_text_color="#5C574F",
-        block_title_text_weight="600",
-        input_background_fill="#FFFFFF",
-        input_background_fill_dark="#121110",
-        input_border_color="#DDD5C6",
-        input_border_color_dark="#2E2C28",
+        block_label_text_color=s["muted"],
+        block_title_text_color=s["text"],
+        block_info_text_color=s["muted"],
+        block_radius=s["radius"],
+        block_shadow="none",
+        panel_background_fill=s["surface"],
+        panel_border_color=s["line"],
+        input_background_fill=s["input"],
+        input_border_color=s["line"],
+        input_border_color_focus=s["accent"],
+        input_radius=s["radius"],
         input_shadow="none",
         input_shadow_focus="none",
-        input_border_color_focus=INK,
-        input_border_color_focus_dark=PAPER,
-        button_primary_background_fill=INK,
-        button_primary_background_fill_hover="#000000",
-        button_primary_background_fill_dark=PAPER,
-        button_primary_background_fill_hover_dark="#FFFFFF",
-        button_primary_text_color=PAPER,
-        button_primary_text_color_dark=INK,
-        button_primary_border_color=INK,
-        button_primary_border_color_dark=PAPER,
+        input_placeholder_color=s["muted"],
+        checkbox_background_color=s["input"],
+        checkbox_border_color=s["line"],
+        checkbox_background_color_selected=s["accent"],
+        checkbox_border_color_selected=s["accent"],
+        checkbox_label_background_fill=s["surface"],
+        checkbox_label_background_fill_selected=s["accent_soft"],
+        checkbox_label_border_color=s["line"],
+        checkbox_label_border_color_selected=s["accent"],
+        checkbox_label_text_color=s["text"],
+        checkbox_label_text_color_selected=s["text"],
+        button_primary_background_fill=s["primary"],
+        button_primary_background_fill_hover=s["primary_hover"],
+        button_primary_text_color=s["primary_text"],
+        button_primary_border_color=s["primary"],
         button_secondary_background_fill="transparent",
-        button_secondary_background_fill_hover=INK,
-        button_secondary_text_color=INK,
-        button_secondary_text_color_hover=PAPER,
-        button_secondary_border_color=INK,
-        button_secondary_background_fill_dark="transparent",
-        button_secondary_background_fill_hover_dark=PAPER,
-        button_secondary_text_color_dark=PAPER,
-        button_secondary_text_color_hover_dark=INK,
-        button_secondary_border_color_dark=PAPER,
-        button_large_radius="999px",
-        button_medium_radius="999px",
-        button_small_radius="999px",
+        button_secondary_background_fill_hover=s["surface2"],
+        button_secondary_text_color=s["text"],
+        button_secondary_border_color=s["line"],
+        button_large_radius=s["button_radius"],
+        button_medium_radius=s["button_radius"],
+        button_small_radius=s["button_radius"],
         button_large_text_weight="600",
         button_medium_text_weight="600",
-        slider_color=VIOLET,
-        checkbox_background_color_selected=VIOLET,
-        checkbox_border_color_selected=VIOLET,
-        color_accent_soft="#E6DCFD",
-        color_accent_soft_dark="#26095F",
+        slider_color=s["accent"],
+        color_accent=s["accent"],
+        color_accent_soft=s["accent_soft"],
+        link_text_color=s["text"],
+        link_text_color_hover=s["accent"],
+        table_border_color=s["line"],
+        table_even_background_fill=s["surface"],
+        table_odd_background_fill=s["surface2"],
+    )
+    # Chaque outil garde son identité, quel que soit le mode clair/sombre du système.
+    known = set(t.__dict__)
+    v.update({k + "_dark": val for k, val in v.items() if k + "_dark" in known})
+    return t.set(**{k: val for k, val in v.items() if k in known})
+
+
+def head(skin: str) -> str:
+    return (
+        '<link rel="preconnect" href="https://fonts.googleapis.com">'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        f'<link href="https://fonts.googleapis.com/css2?{SKINS[skin]["fonts"]}&display=swap" rel="stylesheet">'
     )
 
 
-CSS = """
-.gradio-container { width: 100% !important; max-width: min(1180px, 100vw) !important; margin: 0 auto !important; padding: 0 28px !important; box-sizing: border-box; }
+# ------------------------------------------------------------------ styles
+
+BASE_CSS = """
+:root, .dark { color-scheme: VAR_SCHEME; }
+.gradio-container { width: 100% !important; max-width: min(1180px, 100vw) !important; margin: 0 auto !important;
+  padding: 0 28px !important; box-sizing: border-box; background: transparent !important; }
 .gradio-container .column, .gradio-container .row > * { min-width: 0; }
 .aw-df { min-width: 0; max-width: 100%; overflow-x: auto; }
 footer { display: none !important; }
 .aw-html, .aw-html > .html-container, .aw-html .prose { padding: 0 !important; }
-html[dir="rtl"] .gradio-container, .aw-ar { font-family: "IBM Plex Sans Arabic", "Bricolage Grotesque", sans-serif; }
+html[dir="rtl"] .gradio-container, .aw-ar { font-family: var(--aw-font-ar), sans-serif; }
+.gradio-container a { color: inherit; }
 
-.aw-head { display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  padding: 26px 0 22px; border-bottom: 1px solid #DDD5C6; }
-.dark .aw-head { border-color: #2E2C28; }
+.aw-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0 20px; }
 .aw-brand { display: flex; align-items: center; gap: 12px; color: inherit !important; text-decoration: none !important; }
-.aw-logo { width: 38px; height: auto; color: #5E17EB; }
-.aw-brand b { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.aw-logo { width: 36px; height: auto; color: var(--aw-accent); }
+.aw-brand b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.aw-brand small { font-size: 13px; color: var(--aw-muted); font-weight: 500; }
 .aw-nav { display: flex; gap: 18px; font-size: 15px; }
 .aw-nav a { color: inherit !important; text-decoration: none !important; opacity: .72; }
 .aw-nav a:hover { opacity: 1; text-decoration: underline !important; text-underline-offset: 4px; }
 
-.aw-hero { padding: 46px 0 26px; }
-.aw-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; margin: 0 0 16px; }
-.aw-kicker i { width: 28px; height: 2px; background: #5E17EB; display: inline-block; }
-.aw-hero h1 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1.0; letter-spacing: -0.035em;
-  font-weight: 750; margin: 0 0 16px; max-width: 14ch; }
-.aw-hero p { font-size: 18px; line-height: 1.55; max-width: 58ch; margin: 0; opacity: .8; }
-.aw-hero .aw-ar { margin-top: 10px; font-size: 17px; }
+.aw-hero h1 { margin: 0; }
+.aw-hero p { margin: 0; }
+.aw-pill { display: inline-block; padding: 5px 12px; font-size: 13px; font-weight: 600; border: 1.5px solid currentColor; }
 
-.aw-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-  border: 1.5px solid currentColor; }
-.aw-pill--free { color: #1F6B3A; }
-.dark .aw-pill--free { color: #8FD3A6; }
-.aw-pill--pro { color: #5E17EB; }
-.dark .aw-pill--pro { color: #B9A6FF; }
-
-.aw-notice { margin: 8px 0 4px; padding: 16px 20px; border-inline-start: 3px solid #5E17EB;
-  background: #FBF8F2; font-size: 15px; line-height: 1.55; }
-.dark .aw-notice { background: #1A1917; }
+.aw-notice { margin: 8px 0 4px; padding: 16px 20px; border-inline-start: 3px solid var(--aw-accent);
+  background: var(--aw-surface); font-size: 15px; line-height: 1.55; }
 .aw-notice b { display: block; margin-bottom: 2px; }
 
-.aw-foot { margin-top: 48px; padding: 26px 0 34px; border-top: 1px solid #DDD5C6; display: grid;
+.aw-foot { margin-top: 48px; padding: 26px 0 34px; border-top: 1px solid var(--aw-line); display: grid;
   grid-template-columns: 1.4fr 1fr; gap: 28px; font-size: 14px; line-height: 1.6; }
-.dark .aw-foot { border-color: #2E2C28; }
-.aw-foot a { color: inherit !important; }
 .aw-foot h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-.aw-foot p { margin: 0; opacity: .75; }
+.aw-foot p { margin: 0; color: var(--aw-muted); }
 
 @media (max-width: 720px) {
   .gradio-container { padding: 0 16px !important; }
@@ -160,11 +196,125 @@ html[dir="rtl"] .gradio-container, .aw-ar { font-family: "IBM Plex Sans Arabic",
 }
 """
 
+SKIN_CSS = {
+    "studio": """
+.aw-head { border-bottom: 1px solid var(--aw-line); }
+.aw-hero { padding: 54px 0 34px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.aw-kicker { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--aw-muted);
+  margin: 0 0 18px !important; }
+.aw-kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--aw-accent); display: inline-block; }
+.aw-hero h1 { font-size: clamp(40px, 6vw, 76px); line-height: .98; letter-spacing: -0.04em; font-weight: 760; max-width: 15ch; }
+.aw-hero p { font-size: 18px; line-height: 1.55; max-width: 56ch; color: var(--aw-muted); margin-top: 18px !important; }
+.aw-hero .aw-ar { margin-top: 8px !important; font-size: 17px; }
+.aw-pill { border-radius: 999px; color: var(--aw-text); border-color: var(--aw-line); background: var(--aw-surface); }
+.aw-pill--pro { color: #C6B2FF; }
 
-def header() -> str:
+/* panneaux photo : damier pour voir la transparence */
+.aw-canvas .image-container, .aw-canvas .image-frame, .aw-canvas [data-testid="image"] {
+  background-color: #1B1A18;
+  background-image: linear-gradient(45deg, #24221F 25%, transparent 25%), linear-gradient(-45deg, #24221F 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #24221F 75%), linear-gradient(-45deg, transparent 75%, #24221F 75%);
+  background-size: 22px 22px; background-position: 0 0, 0 11px, 11px -11px, -11px 0; }
+.aw-toolbar { background: var(--aw-surface) !important; border: 1px solid var(--aw-line) !important; border-radius: 16px !important;
+  padding: 14px 16px !important; gap: 14px !important; }
+.aw-toolbar > * { border: 0 !important; background: transparent !important; }
+.aw-notice { border-radius: 12px; border: 1px solid var(--aw-line); border-inline-start: 3px solid var(--aw-accent); }
+""",
+    "registre": """
+gradio-app { background-image: linear-gradient(var(--aw-grid) 1px, transparent 1px), linear-gradient(90deg, var(--aw-grid) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important; background-position: -1px -1px !important; }
+.aw-head { border-bottom: 2px solid var(--aw-text); }
+.aw-brand b { font-stretch: 112%; text-transform: uppercase; letter-spacing: .02em; }
+.aw-hero { padding: 40px 0 28px; display: grid; grid-template-columns: 1fr auto; gap: 8px 40px; align-items: end;
+  border-bottom: 1px solid var(--aw-line); margin-bottom: 18px; }
+.aw-kicker { grid-column: 1 / -1; display: inline-flex; gap: 0; font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .12em; margin: 0 0 10px !important; color: var(--aw-accent) !important; }
+.aw-kicker i { display: none; }
+.aw-hero h1 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1; letter-spacing: -0.02em; font-weight: 800; font-stretch: 88%;
+  max-width: 16ch; }
+.aw-hero h1 + p { grid-column: 1; }
+.aw-hero p { font-size: 17px; line-height: 1.55; max-width: 60ch; color: var(--aw-muted); margin-top: 14px !important; }
+.aw-hero .aw-ar { grid-column: 1; margin-top: 6px !important; font-size: 16px; }
+.aw-hero > p:last-child { grid-column: 2; grid-row: 2 / span 3; align-self: end; margin: 0 !important; }
+.aw-pill { border-radius: 0; background: var(--aw-accent); color: #fff; border-color: var(--aw-accent); font-stretch: 110%;
+  text-transform: uppercase; letter-spacing: .06em; font-size: 12px; padding: 8px 12px; }
+.aw-step { display: flex; align-items: center; gap: 12px; margin: 6px 0 2px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--aw-line); }
+.aw-step b { width: 28px; height: 28px; display: grid; place-items: center; flex: none; font-size: 14px; font-weight: 800;
+  background: var(--aw-text); color: var(--aw-surface); }
+.aw-step span { font-size: 17px; font-weight: 700; font-stretch: 105%; }
+.aw-step em { margin-inline-start: auto; font-style: normal; color: var(--aw-muted); font-family: var(--aw-font-ar), sans-serif; font-size: 15px; }
+.aw-panel { border: 1px solid var(--aw-line) !important; background: var(--aw-surface) !important; padding: 18px !important;
+  border-top: 3px solid var(--aw-accent) !important; }
+.aw-notice { border: 1px solid var(--aw-line); border-inline-start: 4px solid var(--aw-accent); }
+.aw-foot { border-top: 2px solid var(--aw-text); }
+table { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) { .aw-hero { grid-template-columns: 1fr; } .aw-hero > p:last-child { grid-column: 1; grid-row: auto; margin-top: 14px !important; } }
+""",
+    "lecture": """
+.aw-head { border-bottom: 1px solid var(--aw-line); }
+.aw-hero { padding: 56px 0 34px; max-width: 760px; }
+.aw-kicker { font-family: var(--aw-serif), serif; font-style: italic; font-size: 18px; color: var(--aw-accent) !important;
+  margin: 0 0 14px !important; display: flex; gap: 12px; align-items: center; }
+.aw-kicker i { display: inline-block; width: 40px; height: 1px; background: var(--aw-accent); }
+.aw-hero h1 { font-family: var(--aw-serif), serif; font-size: clamp(40px, 5.6vw, 70px); line-height: 1.02;
+  letter-spacing: -0.02em; font-weight: 500; max-width: 16ch; }
+.aw-hero p { font-size: 18px; line-height: 1.65; max-width: 58ch; color: var(--aw-muted); margin-top: 18px !important; }
+.aw-hero .aw-ar { font-family: var(--aw-font-ar), serif; font-size: 19px; margin-top: 8px !important; }
+.aw-pill { border-radius: 999px; color: var(--aw-accent); background: transparent; }
+.aw-notice { background: transparent; border-inline-start: 0; border-top: 1px solid var(--aw-line); border-bottom: 1px solid var(--aw-line);
+  padding: 14px 0; font-family: var(--aw-serif), serif; font-size: 17px; }
+.aw-notice b { display: inline; margin-inline-end: 6px; font-family: var(--aw-serif), serif; font-style: italic; font-weight: 600;
+  color: var(--aw-accent); }
+.aw-desk { background: var(--aw-surface2) !important; border-radius: 14px !important; padding: 18px !important; gap: 14px !important; }
+.aw-desk h3 { font-family: var(--aw-serif), serif; font-size: 24px; font-weight: 500; margin: 2px 0 0; }
+.aw-status { font-size: 15px; color: var(--aw-muted); }
+.aw-chat { border: 0 !important; background: transparent !important; }
+.aw-chat .message-wrap { gap: 22px; }
+.aw-chat .bubble-wrap, .aw-chat .wrapper { background: transparent !important; }
+.aw-chat .message p, .aw-chat .message li, .aw-chat .message strong { unicode-bidi: plaintext; text-align: start; }
+.aw-chat .message.bot { background: transparent !important; border: 0 !important; box-shadow: none !important;
+  border-inline-start: 2px solid var(--aw-accent) !important; border-radius: 0 !important; padding: 4px 0 4px 18px !important;
+  font-family: var(--aw-serif), serif !important; font-size: 18px !important; line-height: 1.65 !important; }
+.aw-chat [data-testid="bot"] { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.aw-chat .message.bot * { font-family: inherit !important; }
+.aw-chat .message.user { background: var(--aw-text) !important; color: var(--aw-surface) !important;
+  border: 0 !important; border-radius: 14px 14px 2px 14px !important; }
+.aw-chat .message.user * { color: inherit !important; background: transparent !important; border: 0 !important; }
+.aw-ask { background: var(--aw-input) !important; border: 1px solid var(--aw-line) !important; border-radius: 14px !important;
+  padding: 6px !important; align-items: center !important; }
+.aw-ask > :not(button) { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.aw-ask textarea, .aw-ask input { border: 0 !important; background: transparent !important; font-size: 17px !important; }
+.aw-foot h4 { font-family: var(--aw-serif), serif; text-transform: none; letter-spacing: 0; font-size: 18px; font-weight: 600; }
+.aw-empty { max-width: 46ch; margin: 0 auto; text-align: center; color: var(--aw-muted); }
+.aw-empty h3 { font-family: var(--aw-serif), serif; font-weight: 500; font-size: 28px; color: var(--aw-text); margin: 0 0 10px; }
+.aw-empty p { font-size: 16px; line-height: 1.6; margin: 0 0 6px; }
+@media (max-width: 720px) { .aw-chat { height: 420px !important; } .aw-empty h3 { font-size: 23px; } }
+""",
+}
+
+
+def css(skin: str) -> str:
+    s = SKINS[skin]
+    grid = "rgba(30,107,65,.09)" if skin == "registre" else "transparent"
+    root = (
+        ":root, .dark {"
+        f"--aw-bg:{s['bg']};--aw-surface:{s['surface']};--aw-surface2:{s['surface2']};--aw-line:{s['line']};"
+        f"--aw-text:{s['text']};--aw-muted:{s['muted']};--aw-input:{s['input']};--aw-accent:{s['accent']};"
+        f"--aw-grid:{grid};--aw-font-ar:'{s['font_ar']}';--aw-serif:'{s.get('serif', s['font'])}';"
+        "}\n"
+    )
+    scheme = "dark" if skin == "studio" else "light"
+    return root + BASE_CSS.replace("VAR_SCHEME", scheme) + SKIN_CSS[skin]
+
+
+# ------------------------------------------------------------------ blocs HTML
+
+def header(tool: str = "") -> str:
+    name = f"<small>· {html.escape(tool)}</small>" if tool else ""
     return (
         '<header class="aw-head">'
-        f'<a class="aw-brand" href="{SITE}" target="_blank" rel="noopener">{LOGO_SVG}<b>AwiiDev</b></a>'
+        f'<a class="aw-brand" href="{SITE}" target="_blank" rel="noopener">{LOGO_SVG}<b>AwiiDev</b>{name}</a>'
         '<nav class="aw-nav">'
         f'<a href="{SITE}/#work" target="_blank" rel="noopener">Réalisations</a>'
         f'<a href="{SITE}/#outils" target="_blank" rel="noopener">Outils</a>'
@@ -182,9 +332,19 @@ def hero(kicker: str, title: str, text: str, text_ar: str = "", pill: str = "fre
         f'<p class="aw-kicker"><i></i>{html.escape(kicker)}</p>'
         f"<h1>{html.escape(title)}</h1>"
         f"<p>{html.escape(text)}</p>{ar}"
-        f'<p style="margin-top:18px"><span class="aw-pill aw-pill--{pill}">{label}</span></p>'
+        f'<p style="margin-top:20px"><span class="aw-pill aw-pill--{pill}">{label}</span></p>'
         "</section>"
     )
+
+
+def step(n, label: str, label_ar: str = "") -> str:
+    ar = f'<em dir="rtl" lang="ar">{html.escape(label_ar)}</em>' if label_ar else ""
+    return f'<div class="aw-step"><b>{html.escape(str(n))}</b><span>{html.escape(label)}</span>{ar}</div>'
+
+
+def desk_title(label: str, text: str = "") -> str:
+    sub = f'<p class="aw-status" style="margin:4px 0 0">{html.escape(text)}</p>' if text else ""
+    return f'<div class="aw-desktitle"><h3>{html.escape(label)}</h3>{sub}</div>'
 
 
 def free_notice(source_url: str) -> str:
@@ -231,6 +391,6 @@ def footer(credits: list[tuple[str, str, str]]) -> str:
     )
 
 
-def launch(demo: gr.Blocks, **kwargs) -> None:
+def launch(demo: gr.Blocks, skin: str = "studio", **kwargs) -> None:
     kwargs.setdefault("footer_links", [])
-    demo.launch(theme=theme(), css=CSS, head=HEAD, **kwargs)
+    demo.launch(theme=theme(skin), css=css(skin), head=head(skin), **kwargs)
