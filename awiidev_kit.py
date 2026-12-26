@@ -191,7 +191,7 @@ def free_notice(source_url: str) -> str:
     return (
         '<div class="aw-notice">'
         "<b>Outil 100 % gratuit — il ne peut pas être revendu.</b>"
-        "Utilisation libre pour vos photos, personnelles ou professionnelles. "
+        "Utilisation libre, personnelle ou professionnelle. "
         "Revendre cet outil, ou le proposer payant sous un autre nom, est interdit. "
         f'<a href="{html.escape(source_url)}" target="_blank" rel="noopener">Code et licences</a>.'
         '<div class="aw-ar" dir="rtl" lang="ar" style="margin-top:6px">'

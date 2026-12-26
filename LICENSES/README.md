@@ -9,4 +9,4 @@
 | [pandas](https://github.com/pandas-dev/pandas) | aperçu du tableau | BSD-3 | `pandas-BSD-3.txt` |
 | [Gradio](https://github.com/gradio-app/gradio) | interface web | Apache 2.0 | `Apache-2.0.txt` |
 
-Ces licences permettent l'usage commercial, à condition de garder ces mentions. La détection des tableaux sans bordures, la reconnaissance des nombres et des dates, la mise en forme du classeur et l'interface sont ajoutées par AwiiDev.
+Ces mentions doivent rester avec l'outil. La détection des tableaux sans bordures, la reconnaissance des nombres et des dates, la mise en forme du classeur et l'interface sont ajoutées par AwiiDev.

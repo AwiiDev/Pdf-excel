@@ -31,23 +31,27 @@ Cet outil met les tableaux de vos factures, relevés et rapports PDF dans un cla
 - **Choix des pages** à convertir, par exemple `1-3, 5`.
 - **Interface en français et en arabe**, selon la langue du navigateur.
 
-## Démo et version complète
+## Outil 100 % gratuit — non revendable
 
-La démo convertit les **3 premières pages** du PDF. La version complète, installée sur votre poste ou votre serveur, convertit tout le document et se commande sur devis : WhatsApp +213 660 90 51 35.
+Vous pouvez l'utiliser librement, à titre personnel ou professionnel.
+Il est interdit de le revendre, ou de le proposer payant sous un autre nom.
 
-Pour lancer la version complète :
+## Lancer sur votre PC
 
 ```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows  (Linux/Mac : source .venv/bin/activate)
 pip install -r requirements.txt
-set AWIIDEV_EDITION=complete      # Linux/Mac : export AWIIDEV_EDITION=complete
 python app.py
 ```
 
-Les PDF scannés (images) demandent une reconnaissance de texte (OCR). Elle est proposée en option dans la version complète.
+Ouvrez ensuite http://127.0.0.1:7860. Tout se passe sur votre ordinateur : vos PDF ne sont envoyés nulle part.
+
+L'outil lit le texte des PDF. Les PDF scannés (des pages qui ne sont que des images) ne sont pas lus. Les pages de ce type sont ignorées, et l'outil le signale.
 
 ## Licences
 
-Construit sur pdfplumber, pdfminer.six et openpyxl (MIT), pandas et pypdfium2 (BSD-3) et Gradio (Apache 2.0). Le détail est dans le dossier [LICENSES](LICENSES/README.md). La couche AwiiDev est un logiciel commercial ([LICENSE.md](LICENSE.md)).
+Construit sur pdfplumber, pdfminer.six et openpyxl (MIT), pandas et pypdfium2 (BSD-3) et Gradio (Apache 2.0). Le détail est dans le dossier [LICENSES](LICENSES/README.md). La couche AwiiDev suit [LICENSE.md](LICENSE.md) : usage gratuit, revente interdite.
 
 Les données des captures sont fictives.
 

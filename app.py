@@ -1,7 +1,6 @@
 """AwiiDev · PDF vers Excel — les tableaux d'un PDF dans un classeur Excel propre.
 
-Basé sur pdfplumber (MIT) et openpyxl (MIT). Outil payant : la démo est limitée
-à DEMO_PAGES pages. La version complète s'active avec AWIIDEV_EDITION=complete.
+Basé sur pdfplumber (MIT) et openpyxl (MIT). Outil gratuit, non revendable.
 """
 from __future__ import annotations
 
@@ -27,9 +26,8 @@ from openpyxl.utils import get_column_letter  # noqa: E402
 
 import awiidev_kit as kit  # noqa: E402
 
-FULL = os.environ.get("AWIIDEV_EDITION", "").lower() == "complete"
-DEMO_PAGES = 3
-MAX_PAGES = 2000 if FULL else DEMO_PAGES
+SOURCE_URL = "https://github.com/AwiiDev/awiidev-pdf-excel"
+MAX_PAGES = int(os.environ.get("AWIIDEV_MAX_PAGES", "500"))  # garde-fou pour un serveur partagé
 
 AUTO, LINES, SPACES = "Automatique", "Tableaux avec bordures", "Tableaux sans bordures"
 MODES = [AUTO, LINES, SPACES]
@@ -307,13 +305,13 @@ def run(pdf_file, pages_spec, mode, layout, header, convert):
     notes = [f"**{len(tables)} tableau(x)** trouvé(s) sur {len(pages)} page(s) lue(s), le PDF en compte {total}."]
     if limited:
         notes.append(
-            f"Démo : seules les **{DEMO_PAGES} premières pages** demandées sont converties. "
-            "La version complète convertit tout le document."
+            f"Seules les **{MAX_PAGES} premières pages** demandées sont converties. "
+            "Indiquez les pages suivantes pour convertir la suite."
         )
     if scanned:
         notes.append(
-            f"{scanned} page(s) sont des images (PDF scanné) : il faut la reconnaissance de texte (OCR), "
-            "incluse dans la version complète."
+            f"{scanned} page(s) sont des images (PDF scanné) : l'outil lit le texte des PDF, "
+            "pas les images. Ces pages sont ignorées."
         )
     if not tables:
         notes.append("Aucun tableau trouvé sur ces pages. Essayez un autre type de tableaux.")
@@ -329,19 +327,14 @@ with gr.Blocks(title="PDF vers Excel — AwiiDev") as demo:
     gr.HTML(
         elem_classes="aw-html",
         value=kit.hero(
-            "Outil PDF",
+            "Outil gratuit",
             "Vos tableaux PDF, dans Excel.",
             "Factures, relevés, rapports : les tableaux passent dans un classeur Excel propre, "
             "colonnes en place, nombres et dates reconnus, prêts pour vos formules.",
             "جداول ملفات PDF في Excel: الفواتير والكشوف والتقارير، مع الأعمدة والأرقام والتواريخ في مكانها.",
-            pill="full" if FULL else "pro",
+            pill="free",
         ),
     )
-    if not FULL:
-        gr.HTML(
-            kit.pro_notice(f"Cette démo convertit les {DEMO_PAGES} premières pages de votre PDF."),
-            elem_classes="aw-html",
-        )
 
     with gr.Row(equal_height=False):
         with gr.Column(scale=2, min_width=300):
@@ -357,6 +350,7 @@ with gr.Blocks(title="PDF vers Excel — AwiiDev") as demo:
             xlsx = gr.File(label=i18n("xlsx"), interactive=False)
             preview = gr.Dataframe(label=i18n("preview"), interactive=False, wrap=True, max_height=420, elem_classes="aw-df")
 
+    gr.HTML(kit.free_notice(SOURCE_URL), elem_classes="aw-html")
     gr.HTML(
         elem_classes="aw-html",
         value=kit.footer(
