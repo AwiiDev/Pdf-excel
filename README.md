@@ -1,5 +1,5 @@
 ---
-title: PDF vers Excel — AwiiDev
+title: PDF to Excel — AwiiDev
 emoji: 📊
 colorFrom: purple
 colorTo: gray
@@ -8,52 +8,53 @@ sdk_version: 6.34.0
 app_file: app.py
 pinned: false
 license: other
-short_description: Les tableaux de vos PDF dans un classeur Excel propre.
+short_description: The tables in your PDFs, in a clean Excel workbook.
 ---
 
-# PDF vers Excel — AwiiDev
+# PDF to Excel — AwiiDev
 
-Cet outil met les tableaux de vos factures, relevés et rapports PDF dans un classeur Excel propre. Les colonnes restent en place, et les nombres et les dates sont reconnus, prêts pour vos formules.
+This tool puts the tables from your PDF invoices, statements and reports into a clean Excel workbook. Columns stay in place, and numbers and dates are recognised, ready for your formulas.
 
-![Conversion d'un PDF de factures](screenshots/01-conversion.webp)
+![Converting a PDF of invoices](screenshots/01-conversion.webp)
 
-| Le classeur obtenu | Version mobile (arabe, mode sombre) |
+| The resulting workbook | Mobile (Arabic, dark mode) |
 |---|---|
-| ![Classeur Excel](screenshots/02-classeur.webp) | ![Mobile](screenshots/04-mobile.webp) |
+| ![Excel workbook](screenshots/02-classeur.webp) | ![Mobile](screenshots/04-mobile.webp) |
 
-## Ce que fait l'outil
+## What it does
 
-- **Détection automatique** des tableaux, avec ou sans bordures. Par exemple, un relevé bancaire sans traits est lu à partir des espaces entre les colonnes.
-- **Nombres au format algérien et français** : `1 234,56`, `-4 500,00 DA` et `19 %` deviennent de vrais nombres, avec le format DA ou %.
-- **Dates `25/12/2026`** converties en dates Excel.
-- **Codes gardés en texte** : `0012` et `REF-1040` ne sont pas transformés en nombres.
-- **Classeur soigné** : une feuille par tableau (ou tout sur une seule feuille), en-tête mis en forme et figé, largeur des colonnes ajustée, et une feuille « À propos » avec la source.
-- **Choix des pages** à convertir, par exemple `1-3, 5`.
-- **Interface en français et en arabe**, selon la langue du navigateur.
+- **Automatic table detection**, with or without borders. For example, a bank statement without lines is read from the spacing between columns.
+- **Algerian and French number formats**: `1 234,56`, `-4 500,00 DA` and `19 %` become real numbers, formatted as DA or %.
+- **Dates like `25/12/2026`** are converted to Excel dates.
+- **Codes kept as text**: `0012` and `REF-1040` are not turned into numbers.
+- **A tidy workbook**: one sheet per table (or everything on one sheet), a styled and frozen header row, fitted column widths, and an "About" sheet with the source.
+- **Page selection**, for example `1-3, 5`.
+- **Interface in French and Arabic**, following your browser language.
 
-## Outil 100 % gratuit — non revendable
+## 100% free, not for resale
 
-Vous pouvez l'utiliser librement, à titre personnel ou professionnel.
-Il est interdit de le revendre, ou de le proposer payant sous un autre nom.
+You can use it freely, for personal or professional purposes.
+You may not resell it, or offer it as a paid product under another name.
 
-## Lancer sur votre PC
+## Run it on your computer
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate        # Windows  (Linux/Mac : source .venv/bin/activate)
+.venv\Scripts\activate        # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
 python app.py
 ```
 
-Ouvrez ensuite http://127.0.0.1:7860. Tout se passe sur votre ordinateur : vos PDF ne sont envoyés nulle part.
+Then open http://127.0.0.1:7860. Everything runs on your computer: your PDFs are not sent anywhere.
 
-L'outil lit le texte des PDF. Les PDF scannés (des pages qui ne sont que des images) ne sont pas lus. Les pages de ce type sont ignorées, et l'outil le signale.
+The tool reads the text layer of PDFs. Scanned PDFs (pages that are only images) cannot be read: those pages are skipped and the tool tells you so.
+For scans, use [Scan to Text (OCR)](https://github.com/AwiiDev/Ocr).
 
 ## Licences
 
-Construit sur pdfplumber, pdfminer.six et openpyxl (MIT), pandas et pypdfium2 (BSD-3) et Gradio (Apache 2.0). Le détail est dans le dossier [LICENSES](LICENSES/README.md). La couche AwiiDev suit [LICENSE.md](LICENSE.md) : usage gratuit, revente interdite.
+Built on pdfplumber, pdfminer.six and openpyxl (MIT), pandas and pypdfium2 (BSD-3) and Gradio (Apache 2.0). Details are in the [LICENSES](LICENSES/README.md) folder. The AwiiDev layer follows [LICENSE.md](LICENSE.md): free to use, resale forbidden.
 
-Les données des captures sont fictives.
+The data in the screenshots is fictitious.
 
 ## Contact
 

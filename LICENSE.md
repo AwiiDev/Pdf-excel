@@ -1,23 +1,23 @@
-# Licence AwiiDev — PDF vers Excel
+# AwiiDev Licence — PDF to Excel
 
-© 2026 AwiiDev. Cette licence couvre la couche AwiiDev :
+© 2026 AwiiDev. This licence covers the AwiiDev layer:
 
-- l'interface, le thème et les textes ;
-- la détection des tableaux sans bordures ;
-- la reconnaissance des nombres et des dates ;
-- la mise en forme du classeur ;
-- le fichier `awiidev_kit.py`.
+- the interface, the theme and the texts;
+- the detection of borderless tables;
+- the recognition of numbers and dates;
+- the workbook formatting;
+- the `awiidev_kit.py` file.
 
-1. **Usage libre et gratuit.** Vous pouvez utiliser l'outil pour vos documents, à titre personnel ou professionnel.
-2. **Revente interdite.** Il est interdit de vendre l'outil, de le louer ou de le proposer payant, y compris sous un autre nom ou un autre logo.
-3. **Pas de rebrand.** Il est interdit de retirer ou de remplacer le nom AwiiDev et les mentions « gratuit / non revendable ».
+1. **Free to use.** You may use the tool for your documents, for personal or professional purposes.
+2. **No resale.** You may not sell, rent or offer the tool as a paid product, including under another name or logo.
+3. **No rebranding.** You may not remove or replace the AwiiDev name or the "free / not for resale" notices.
 
-Les projets open source sur lesquels l'outil est construit gardent leur propre licence. Voir le dossier [LICENSES](LICENSES/README.md) :
+The open-source projects the tool is built on keep their own licences. See the [LICENSES](LICENSES/README.md) folder:
 
-- pdfplumber, pdfminer.six et openpyxl : MIT ;
-- pandas et pypdfium2 : BSD-3 ;
-- Gradio : Apache 2.0.
+- pdfplumber, pdfminer.six and openpyxl: MIT;
+- pandas and pypdfium2: BSD-3;
+- Gradio: Apache 2.0.
 
-Cette licence ne restreint pas ces parties.
+This licence does not restrict those parts.
 
-L'outil est fourni tel quel, sans garantie.
+The tool is provided as is, without warranty.
